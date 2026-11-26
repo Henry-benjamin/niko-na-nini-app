@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Find meals you can prepare with ingredients already in your kitchen."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Niko Na Nini? | Smart Recipe Finder</title>
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>🍲 Niko Na Nini?</h1>
+        <p>
+          What do you have in your kitchen? Find recipes you can make with it.
+        </p>
+      </header>
+
+      <section class="panel" aria-labelledby="searchTitle">
+        <h2 id="searchTitle">Start with your ingredients</h2>
+        <p class="help">
+          Type an ingredient and press Enter or Add. You can add more than one.
+          Suggestions are loaded from TheMealDB ingredient API.
+        </p>
+        <div class="search-row">
+          <input
+            id="ingredientInput"
+            list="ingredientOptions"
+            type="text"
+            placeholder="e.g. chicken, rice, tomato"
+            autocomplete="off"
+            aria-label="Enter an ingredient"
+          />
+          <datalist id="ingredientOptions"></datalist>
+          <button id="addButton" type="button">Add ingredient</button>
+        </div>
+        <p class="suggestion-label">Quick add suggestions</p>
+        <div id="suggestions" class="suggestions">
+          <span class="help">Loading ingredient suggestions…</span>
+        </div>
+        <div class="selected-wrap">
+          <p class="suggestion-label">Your ingredients</p>
+          <div id="selectedIngredients" class="selected-list">
+            <span class="help">No ingredients selected yet.</span>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="findButton" type="button">Find recipes</button>
+          <button id="clearButton" class="secondary" type="button">
+            Clear ingredients
+          </button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">
+          Connecting to TheMealDB…
+        </p>
+      </section>
+
+      <div class="section-head">
+        <div>
+          <h2 id="resultsTitle">Recipe suggestions</h2>
+          <p id="resultCount">Add ingredients to discover meals.</p>
+        </div>
+      </div>
+      <section id="results" class="results" aria-live="polite">
+        <div class="empty">
+          Add ingredients from your kitchen, then select
+          <strong>Find recipes</strong> to see matching meals.
+        </div>
+      </section>
+      <p class="footer">
+        Niko Na Nini? Helps you discover meal ideas using ingredients you
+        already have in your kitchen. Explore recipes, check ingredients, and
+        find inspiration for your next meal.
+      </p>
+    </main>
+
+    <!-- <p>You could open your presentation with this:
+"Imagine opening your kitchen and finding rice, tomatoes, onions, and a few other ingredients. You have food, but you don't know what to prepare. You might spend money buying more ingredients or prepare the same meal again. This is an everyday challenge that inspired me to build Niko Na Nini? — an application that helps people discover what they can cook using ingredients they already have."</p> -->
+    <div
+      id="modal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div id="modalContent" class="modal-content"></div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
